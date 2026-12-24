@@ -1,0 +1,10 @@
+{
+  "name": "pixel-world-game",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "纯俯视 3/4 连续活城像素微缩大世界 v2（零依赖纯原生 Canvas）",
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  }
+}

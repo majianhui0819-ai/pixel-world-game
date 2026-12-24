@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN" data-style="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>纯俯视 3/4 连续活城 · 像素微缩大世界 v2</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0A0B0E;
+  --ink: #E5E0D5;
+  --muted: #A6A298;
+  --brand-hover: #E2C15A;
+  --fx-rgb: 212, 175, 55;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #FAF6EE;
+  --ink: #17202C;
+  --muted: #5C6573;
+  --brand-hover: #C39C2A;
+  --fx-rgb: 195, 156, 42;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  min-height: 100vh;
+}
+.preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  background: rgba(12, 16, 24, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  font-size: 12px;
+}
+html[data-theme="light"] .preview-bar {
+  background: rgba(250, 246, 238, 0.86);
+  border-bottom-color: rgba(15, 23, 42, 0.10);
+}
+.preview-title b { font-size: 13px; letter-spacing: 0.2px; }
+.preview-title span { color: var(--muted); margin-left: 8px; }
+.preview-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.preview-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.preview-btn:hover {
+  border-color: var(--brand-hover);
+  background: rgba(var(--fx-rgb), 0.16);
+}
+html[data-theme="light"] .preview-btn {
+  border-color: rgba(15, 23, 42, 0.16);
+  background: rgba(255, 255, 255, 0.75);
+}
+.preview-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 72px;
+}
+.preview-hint {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+</style>
+<link rel="stylesheet" href="./app/world.css">
+</head>
+<body>
+<header class="preview-bar">
+  <div class="preview-title">
+    <b>像素微缩大世界 v2 · 在线预览</b>
+    <span>选型 A · 纯俯视 3/4 无缝连续活城</span>
+  </div>
+  <div class="preview-actions">
+    <button type="button" class="preview-btn" id="btnTheme">切换深/浅主题</button>
+    <button type="button" class="preview-btn" id="btnBand1">1 层模式</button>
+    <button type="button" class="preview-btn" id="btnBand3">3 层连续模式</button>
+    <button type="button" class="preview-btn" id="btnShowBar">显示/隐藏悬浮条</button>
+  </div>
+</header>
+<main class="preview-wrap">
+  <p class="preview-hint">鼠标移入画布后右上角浮出工具条：支持「⬇ +1层」向下延伸至 6 层、抓人拖拽跨层、地形画笔、放萌宠、双击居民档案与 WASD 附身操控。</p>
+  <section class="dash-world" id="dashGame" data-game-state="ambient" aria-label="横屏像素生态游乐场">
+    <canvas class="dw-cv" width="960" height="480"></canvas>
+  </section>
+</main>
+<script src="./app/world-data-core.js"></script>
+<script src="./app/world-data-props.js"></script>
+<script src="./app/world-map-gen.js"></script>
+<script src="./app/world-sprites.js"></script>
+<script src="./app/world-sim-life.js"></script>
+<script src="./app/world-sim-events.js"></script>
+<script src="./app/world-renderer.js"></script>
+<script src="./app/world-ui-audio.js"></script>
+<script src="./app/dash-game.js"></script>
+<script>
+(function () {
+  var host = document.getElementById("dashGame");
+  function reloadWithBands(bands) {
+    var url = new URL(location.href);
+    url.searchParams.set("bands", String(bands));
+    location.href = url.toString();
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.DashGame && host) window.DashGame.mount(host);
+    document.getElementById("btnTheme").addEventListener("click", function () {
+      var de = document.documentElement;
+      if (de.getAttribute("data-theme") === "light") {
+        de.removeAttribute("data-theme");
+        de.setAttribute("data-style", "obsidian");
+      } else {
+        de.setAttribute("data-theme", "light");
+        de.setAttribute("data-style", "porcelain");
+      }
+    });
+    document.getElementById("btnBand1").addEventListener("click", function () { reloadWithBands(1); });
+    document.getElementById("btnBand3").addEventListener("click", function () { reloadWithBands(3); });
+    document.getElementById("btnShowBar").addEventListener("click", function () {
+      var b = host.querySelector(".dw-bar");
+      if (b) b.classList.toggle("show");
+    });
+  });
+})();
+</script>
+</body>
+</html>
